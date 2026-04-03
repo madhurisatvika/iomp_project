@@ -1,0 +1,21 @@
+<svg width="120" height="120" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield -->
+  <path d="M100 10 
+           L170 40 
+           L170 100 
+           C170 150 130 180 100 190 
+           C70 180 30 150 30 100 
+           L30 40 Z" fill="none" stroke="#00f2fe" stroke-width="8"></path>
+
+  <!-- USB Head -->
+  <rect x="75" y="65" width="50" height="45" rx="5" fill="#00f2fe"></rect>
+  
+  <!-- USB Pins -->
+  <rect x="85" y="50" width="10" height="15" fill="#00f2fe"></rect>
+  <rect x="105" y="50" width="10" height="15" fill="#00f2fe"></rect>
+
+  <!-- USB Text -->
+  <text x="100" y="95" text-anchor="middle" fill="#0d1117" font-size="20" font-family="Arial" font-weight="bold">
+        USB
+  </text>
+</svg>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>USB Security Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0d1117;
+            color: white;
+        }
+
+        .navbar {
+            background: #161b22;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0,255,255,0.2);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 12px;
+        }
+
+        .nav-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00f2fe;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #00f2fe;
+        }
+
+        .status-bar {
+            padding: 15px 30px;
+            background: #161b22;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #30363d;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .status-active {
+            color: #00ff99;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+
+        .alert {
+            background: linear-gradient(to right, #ff4d4d, #b30000);
+            padding: 15px 25px;
+            margin: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(255,0,0,0.6);
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0,255,255,0.4);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 28px;
+            color: #00f2fe;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th {
+            background: #21262d;
+        }
+
+        tr:hover {
+            background: #30363d;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" class="nav-logo">
+        <span class="nav-title">USB Security Monitor</span>
+    </div>
+
+    <div>
+        <a href="/add_device">Add Device</a>
+        <a href="/logs">View Logs</a>
+        <a href="/requests">Requests</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- STATUS -->
+<div class="status-bar">
+    <div>Monitoring Engine:</div>
+    <div class="status-active">● ACTIVE</div>
+</div>
+
+<!-- ALERT -->
+{% if unauthorized %}
+<div class="alert">
+    🚨 Unauthorized USB Detected!
+</div>
+{% endif %}
+
+<!-- SOUND -->
+<audio id="alertSound" src="{{ url_for('static', filename='alert.mp3') }}"></audio>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Authorized Devices</h3>
+            <h2>{{ devices|length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total USB Activity</h3>
+            <h2>{{ total_logs }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Unauthorized Attempts</h3>
+            <h2 style="color:red;">{{ unauthorized_count }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Authorized Connections</h3>
+            <h2 style="color:#00ff99;">{{ authorized_count }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Requests</h3>
+            <h2 style="color:orange;">{{ pending_requests }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h3>Last Detected Device</h3>
+        <p>{{ last_device }}</p>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+        <h3>Authorized Device List</h3>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Device ID</th>
+                <th>Action</th>
+            </tr>
+
+            {% for device in devices %}
+            <tr>
+                <td>{{ device[0] }}</td>
+                <td>{{ device[1] }}</td>
+                <td>
+                    <a href="/delete_device/{{ device[0] }}" onclick="return confirm('Delete this device?');">
+                        <button style="background:#b30000; color:white; border:none; padding:6px 12px; border-radius:4px;">
+                            Delete
+                        </button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<!-- AUTO REFRESH -->
+<script>
+setInterval(() => {
+    window.location.reload();
+}, 5000);
+</script>
+
+<!-- ALERT SOUND -->
+<script>
+const unauthorized = "{{ unauthorized }}";
+
+if (unauthorized === "True") {
+    document.getElementById("alertSound").play();
+}
+</script>
+
+</body>
+</html>

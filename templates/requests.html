@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>USB Requests</title>
+    <style>
+        body {
+            background: #0d1117;
+            color: white;
+            font-family: 'Segoe UI';
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+        th {
+            background: #21262d;
+        }
+        a {
+            color: #00f2fe;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Pending USB Requests</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Device Name</th>
+    <th>Device ID</th>
+    <th>Action</th>
+</tr>
+
+{% for r in requests %}
+<tr>
+    <td>{{ r[0] }}</td>
+    <td>{{ r[1] }}</td>
+    <td>{{ r[2] }}</td>
+    <td>
+        <a href="/approve/{{ r[0] }}">Approve</a>
+        <a href="/reject/{{ r[0] }}">Reject</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
